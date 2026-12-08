@@ -1,0 +1,6 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@map-guesser/shared": "file:../../../packages/shared"
+  }
+}

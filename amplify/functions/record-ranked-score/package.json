@@ -1,0 +1,8 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@map-guesser/shared": "file:../../../packages/shared",
+    "@aws-sdk/client-dynamodb": "^3.758.0",
+    "@aws-sdk/lib-dynamodb": "^3.758.0"
+  }
+}

@@ -1,0 +1,92 @@
+.report-imagery--compact {
+  position: fixed;
+  left: max(0.75rem, env(safe-area-inset-left));
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
+  z-index: 4200;
+}
+
+.report-imagery:not(.report-imagery--compact) {
+  margin-top: 0.35rem;
+}
+
+.report-imagery:not(.report-imagery--compact) .report-imagery__trigger {
+  width: 100%;
+  box-shadow: none;
+}
+
+.report-imagery__trigger {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(247, 250, 252, 0.92);
+  color: var(--muted);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow);
+}
+
+.report-imagery__trigger:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: rgba(42, 103, 145, 0.4);
+}
+
+.report-imagery__panel {
+  width: min(20rem, calc(100vw - 1.5rem));
+  padding: 0.85rem 0.9rem;
+  display: grid;
+  gap: 0.65rem;
+  background: rgba(247, 250, 252, 0.96);
+}
+
+.report-imagery:not(.report-imagery--compact) .report-imagery__panel {
+  width: 100%;
+}
+
+.report-imagery__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.report-imagery__reasons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.report-imagery__reasons button {
+  padding: 0.55rem 0.65rem;
+  font-size: 0.8rem;
+  box-shadow: none;
+}
+
+.report-imagery--done {
+  margin: 0;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(247, 250, 252, 0.92);
+  border: 1px solid var(--stroke);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.report-imagery:not(.report-imagery--compact).report-imagery--done {
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+@media (max-width: 719px) {
+  .report-imagery--compact {
+    bottom: max(5.25rem, calc(env(safe-area-inset-bottom) + 4.5rem));
+  }
+
+  /* Only here does the guess sheet actually become a full-width bottom
+     sheet that covers this corner (see .round__guess overrides above) —
+     on desktop the guess panel is a small box on the right that never
+     touches this button, so disabling it there served no purpose. */
+  .round--guess-open .report-imagery--compact {
+    opacity: 0.2;
+    pointer-events: none;
+  }
+}

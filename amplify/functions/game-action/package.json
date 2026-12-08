@@ -1,0 +1,12 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@map-guesser/shared": "file:../../../packages/shared",
+    "@aws-crypto/sha256-js": "^5.2.0",
+    "@aws-sdk/client-dynamodb": "^3.758.0",
+    "@aws-sdk/credential-providers": "^3.758.0",
+    "@aws-sdk/lib-dynamodb": "^3.758.0",
+    "@smithy/protocol-http": "^5.1.0",
+    "@smithy/signature-v4": "^5.1.0"
+  }
+}

@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      # npm install (not ci): root lockfile doesn't satisfy npm ci's stricter
+      # match (missing optional/peer entries from the Amplify CDK tree) even
+      # though it's what a real `npm install` reproducibly resolves — same
+      # reasoning as Dockerfile / amplify.yml.
+      - name: Install
+        run: npm install
+
+      - name: Install Amplify backend deps
+        run: npm ci --prefix amplify
+
+      # Shared package is a build dependency of server/web typechecks.
+      - name: Build shared
+        run: npm run build -w @map-guesser/shared
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      # npm install (not ci) — see the quality job's Install step for why.
+      - name: Install
+        run: npm install
+
+      # Production deps only: the Amplify CLI/CDK toolchain and other dev-only
+      # tooling carry advisories that never ship to a user and, for the
+      # Amplify ecosystem specifically, aren't practically fixable without
+      # waiting on upstream — see docs/production-readiness.md S5. Keep this
+      # green by scope, not by raising the threshold.
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high

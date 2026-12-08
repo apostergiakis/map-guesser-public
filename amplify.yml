@@ -1,0 +1,43 @@
+version: 1
+backend:
+  phases:
+    build:
+      commands:
+        # npm install (not ci): Amplify backend peer deps often desync lockfiles in CI
+        - npm install
+        - npm run build -w @map-guesser/shared
+        - npm install --prefix amplify
+        - npm install --prefix amplify/functions/game-action
+        - npm install --prefix amplify/functions/timer-tick
+        - npm install --prefix amplify/functions/viewer-token
+        - npm install --prefix amplify/functions/resolve-locations
+        - npm install --prefix amplify/functions/record-ranked-score
+        - npm install --prefix amplify/functions/record-daily-score
+        - npm install --prefix amplify/functions/record-match
+        - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm install
+        - npm run build -w @map-guesser/shared
+        - |
+          if [ -f amplify_outputs.json ]; then
+            mkdir -p apps/web/public
+            cp amplify_outputs.json apps/web/public/amplify_outputs.json
+          else
+            echo "ERROR: amplify_outputs.json missing after backend deploy" >&2
+            exit 1
+          fi
+    build:
+      commands:
+        - VITE_BACKEND=amplify npm run build -w @map-guesser/web
+  artifacts:
+    baseDirectory: apps/web/dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - amplify/node_modules/**/*
+      - amplify/functions/**/node_modules/**/*

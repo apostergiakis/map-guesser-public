@@ -1,0 +1,44 @@
+node_modules
+dist
+build
+
+# Env / secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Amplify Gen 2 local outputs / cache
+amplify_outputs.json
+.amplify/
+amplify/**/node_modules/
+
+*.log
+.DS_Store
+apps/web/dist
+apps/server/dist
+packages/shared/dist
+*.tsbuildinfo
+
+# Enrich worker shards / logs
+packages/shared/src/.enrich-shards/
+
+/data/
+*.sqlite
+*.sqlite-*
+
+# Local AWS deploy state / secrets
+
+tmp-browser/
+tmp/
+apps/web/test-results/
+apps/web/playwright-report/
+
+# Agent skills (local only — not part of the product)
+.agents/skills/
+.agents/
+.cursor/skills/
+.cursor/
+skills-lock.json

@@ -1,0 +1,48 @@
+{
+  "name": "map-guesser",
+  "private": true,
+  "version": "0.5.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm run dev -w @map-guesser/server\" \"npm run dev -w @map-guesser/web\"",
+    "dev:amplify": "VITE_BACKEND=amplify npm run build -w @map-guesser/shared && VITE_BACKEND=amplify npm run dev -w @map-guesser/web",
+    "build": "npm run build -w @map-guesser/shared && npm run build -w @map-guesser/web && npm run build -w @map-guesser/server",
+    "build:amplify-web": "VITE_BACKEND=amplify npm run build -w @map-guesser/shared && VITE_BACKEND=amplify npm run build -w @map-guesser/web",
+    "start": "npm run start -w @map-guesser/server",
+    "typecheck": "npm run typecheck -w @map-guesser/shared && npm run typecheck -w @map-guesser/server && npm run typecheck -w @map-guesser/web && npm run typecheck:amplify",
+    "typecheck:amplify": "tsc -p amplify/tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test -c apps/web/playwright.config.ts",
+    "bake:mapillary": "npm run build -w @map-guesser/shared && node scripts/bake-mapillary.mjs",
+    "enrich:mapillary": "node scripts/enrich-world-coords.mjs",
+    "enrich:mapillary:parallel": "node scripts/enrich-parallel.mjs",
+    "amplify:sandbox": "bash scripts/amplify-sandbox.sh"
+  },
+  "devDependencies": {
+    "@aws-amplify/backend": "^1.24.0",
+    "@aws-amplify/backend-cli": "^1.9.0",
+    "@eslint/js": "^9.39.5",
+    "aws-cdk-lib": "^2.262.2",
+    "concurrently": "^9.1.2",
+    "constructs": "^10.8.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.8.0",
+    "playwright": "^1.62.0",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.65.0",
+    "vitest": "^4.1.10"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.758.0",
+    "@aws-sdk/lib-dynamodb": "^3.758.0"
+  }
+}

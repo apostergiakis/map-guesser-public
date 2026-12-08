@@ -1,0 +1,20 @@
+services:
+  map-guesser:
+    build: .
+    image: map-guesser:latest
+    ports:
+      - "${HOST_PORT:-80}:3001"
+    environment:
+      PORT: 3001
+      # Only needed when the web app is served from a different origin.
+      # Comma-separated exact origins; wildcard is rejected in production.
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-}
+      MAPILLARY_ACCESS_TOKEN: ${MAPILLARY_ACCESS_TOKEN:-}
+      DATA_DIR: /app/data
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+    volumes:
+      - map-guesser-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  map-guesser-data:
